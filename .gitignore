@@ -1,0 +1,28 @@
+# Ignore Docker volumes and logs
+*.log
+
+# Ignore generated certificates
+certs/
+*.crt
+*.key
+*.pem
+
+# Ignore macOS files
+.DS_Store
+
+# Ignore asciinema recordings
+*.cast
+
+# Ignore backup files
+*.bak
+*~
+
+# Ignore editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore environment files
+.env
+.env.local

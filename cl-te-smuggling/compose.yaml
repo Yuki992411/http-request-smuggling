@@ -1,0 +1,30 @@
+services:
+  proxy:
+    build: ./proxy
+    container_name: hrs-proxy
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    networks:
+      - hrs-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+
+  backend:
+    build: ./backend
+    container_name: hrs-backend
+    expose:
+      - "3000"
+    networks:
+      - hrs-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+
+networks:
+  hrs-network:
+    driver: bridge
